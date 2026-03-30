@@ -7,12 +7,28 @@ Delivered as is, I won't accept requests.
 ## Libraries
 
 - **libsocket**: Sockets management library.
+- **libhttp**: libsocket HTTP extension library.
 - **libthread**: Worker thread management library.
 - **libvector**: Dynamic vectors library.
 - **libdb**: Database management library (LMDB wrapper).
 - **libini**: INI file parser library (based on rxi/ini).
 
 ## Changelog
+
+### 2025/10/01
+
+- **libhttp** - 1.0
+  - Initial release
+
+- **libdb** - 1.1
+  - Updated `flags` parameter in `ld_init`
+    - Changed from `uint*` to `uint`, use `0` instead of `NULL`
+  - Fixed memory allocation of `ld_data` structures
+    - Prevents potential memory errors at runtime if data is too large
+
+- **libsocket** - 1.1
+  - Added `userdata` parameter in `ls_listen`
+    - Updated to support `libhttp` internal handler function
 
 ### 2025/09/12
 

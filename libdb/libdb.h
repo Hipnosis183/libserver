@@ -1,5 +1,5 @@
 // libdb: Database management library.
-// Version 1.0 by Renzo Pigliacampo.
+// Version 1.1 by Renzo Pigliacampo.
 // LMDB 0.9.33
 
 #ifndef LIBDB_H
@@ -27,7 +27,7 @@ typedef struct {
 } ld_data;
 
 // Initialize database connections.
-void ld_init(struct ld_db* database, char* path, int count, char** names, unsigned int* flags);
+void ld_init(struct ld_db* database, char* path, int count, char** names, unsigned int flags);
 
 // Close database connections.
 void ld_close(struct ld_db* database);

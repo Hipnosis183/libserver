@@ -1,5 +1,5 @@
 // libsocket: Sockets management library.
-// Version 1.0 by Renzo Pigliacampo.
+// Version 1.1 by Renzo Pigliacampo.
 
 #include "libsocket.h"
 
@@ -11,7 +11,7 @@ void ls_init(struct ls_manager* manager) {
 }
 
 // Create connection listener.
-struct ls_listener* ls_listen(struct ls_manager* manager, const char* port, ls_handler handler) {
+struct ls_listener* ls_listen(struct ls_manager* manager, const char* port, ls_handler handler, void* userdata) {
   // Initialize Winsock.
   if (!manager->startup) {
     WSADATA data;
@@ -38,6 +38,7 @@ struct ls_listener* ls_listen(struct ls_manager* manager, const char* port, ls_h
   listener->handler = handler;
   listener->manager = manager;
   listener->next = manager->listeners;
+  listener->userdata = userdata;
   manager->listeners = listener;
   // Send event to handler.
   if (listener->handler) {
@@ -76,7 +77,7 @@ void ls_poll(struct ls_manager* manager, int interval) {
             _connection->address = address;
             _connection->manager = manager;
             _connection->listener = listener;
-            _connection->userdata = NULL;
+            _connection->userdata = listener->userdata;
             _connection->recv.size = 0;
             _connection->next = manager->connections;
             manager->connections = _connection;
@@ -121,7 +122,7 @@ void ls_poll(struct ls_manager* manager, int interval) {
         // Free connection memory automatically.
         // Disable to access the connection data inside 'LS_EVENT_CLOSE'.
         // Disabling requires to free and nullify manually.
-        //free(connection); connection = NULL;
+        free(connection); connection = NULL;
       }
     }
     if (connection != NULL) {

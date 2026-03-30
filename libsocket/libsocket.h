@@ -1,5 +1,5 @@
 // libsocket: Sockets management library.
-// Version 1.0 by Renzo Pigliacampo.
+// Version 1.1 by Renzo Pigliacampo.
 
 #ifndef LIBSOCKET_H
 #define LIBSOCKET_H
@@ -42,6 +42,7 @@ struct ls_listener {
   ls_handler handler;
   struct ls_manager* manager;
   struct ls_listener* next;
+  void* userdata;
 };
 
 struct ls_connection {
@@ -64,7 +65,7 @@ struct ls_manager {
 void ls_init(struct ls_manager* manager);
 
 // Create connection listener.
-struct ls_listener* ls_listen(struct ls_manager* manager, const char* port, ls_handler handler);
+struct ls_listener* ls_listen(struct ls_manager* manager, const char* port, ls_handler handler, void* userdata);
 
 // Process connection events.
 void ls_poll(struct ls_manager* manager, int interval);

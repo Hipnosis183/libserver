@@ -1,11 +1,11 @@
 // libdb: Database management library.
-// Version 1.0 by Renzo Pigliacampo.
+// Version 1.1 by Renzo Pigliacampo.
 // LMDB 0.9.33
 
 #include "libdb.h"
 
 // Initialize database connections.
-void ld_init(struct ld_db* database, char* path, int count, char** names, unsigned int* flags) {
+void ld_init(struct ld_db* database, char* path, int count, char** names, unsigned int flags) {
   // Create database directory.
   CreateDirectory(path, NULL);
   // Create and open environment.
@@ -17,7 +17,7 @@ void ld_init(struct ld_db* database, char* path, int count, char** names, unsign
   // Open all databases.
   mdb_txn_begin(database->env, NULL, 0, &database->txn);
   for (int i = 0; i < count; i++) {
-    mdb_dbi_open(database->txn, names[i], flags ? flags[i] : MDB_CREATE, &database->dbi[i]);
+    mdb_dbi_open(database->txn, names[i], flags ? flags : MDB_CREATE, &database->dbi[i]);
   }
   mdb_txn_commit(database->txn);
 }
@@ -45,9 +45,9 @@ lv_vector* ld_find(struct ld_db* database, int index, void* key, size_t key_size
   lv_init(elements, sizeof(ld_data*));
   while (mdb_cursor_get(cur, &mdb_key, &mdb_value, MDB_NEXT) == MDB_SUCCESS) {
     // Copy element data to buffer.
-    ld_data* element = calloc(sizeof(int) + mdb_key.mv_size + mdb_value.mv_size, sizeof(char));
-    memcpy(&element->key, &mdb_key.mv_data, mdb_key.mv_size);
-    memcpy(&element->value, &mdb_value.mv_data, mdb_value.mv_size);
+    ld_data* element = calloc(sizeof(ld_data), sizeof(char));
+    memcpy(&element->key, &mdb_key.mv_data, sizeof(mdb_key.mv_data));
+    memcpy(&element->value, &mdb_value.mv_data, sizeof(mdb_value.mv_data));
     element->size_key = mdb_key.mv_size;
     element->size_value = mdb_value.mv_size;
     lv_push(elements, &element);
@@ -67,9 +67,9 @@ ld_data* ld_find_one(struct ld_db* database, int index, void* key, size_t key_si
   mdb_get(database->txn, database->dbi[index], &mdb_key, &mdb_value);
   mdb_txn_abort(database->txn);
   // Copy element data to buffer.
-  ld_data* element = calloc(sizeof(int) + mdb_key.mv_size + mdb_value.mv_size, sizeof(char));
-  memcpy(&element->key, &mdb_key.mv_data, mdb_key.mv_size);
-  memcpy(&element->value, &mdb_value.mv_data, mdb_value.mv_size);
+  ld_data* element = calloc(sizeof(ld_data), sizeof(char));
+  memcpy(&element->key, &mdb_key.mv_data, sizeof(mdb_key.mv_data));
+  memcpy(&element->value, &mdb_value.mv_data, sizeof(mdb_value.mv_data));
   element->size_key = mdb_key.mv_size;
   element->size_value = mdb_value.mv_size;
   return element;
