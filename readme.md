@@ -15,6 +15,12 @@ Delivered as is, I won't accept requests.
 
 ## Changelog
 
+### 2026/04/01
+
+- **libsocket** - 1.2
+  - Added timer support, fires `LS_EVENT_TIMER` every time a given interval passes
+    - Enabled by setting `connection->timer.interval` to a non-zero value in milliseconds inside `LS_EVENT_ACCEPT`
+
 ### 2025/10/01
 
 - **libhttp** - 1.0

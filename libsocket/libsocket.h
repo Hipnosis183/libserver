@@ -1,5 +1,5 @@
 // libsocket: Sockets management library.
-// Version 1.1 by Renzo Pigliacampo.
+// Version 1.2 by Renzo Pigliacampo.
 
 #ifndef LIBSOCKET_H
 #define LIBSOCKET_H
@@ -15,7 +15,8 @@ typedef enum {
   LS_EVENT_INIT,
   LS_EVENT_ACCEPT,
   LS_EVENT_RECV,
-  LS_EVENT_CLOSE
+  LS_EVENT_CLOSE,
+  LS_EVENT_TIMER
 } ls_event;
 
 struct ls_manager;
@@ -45,6 +46,11 @@ struct ls_listener {
   void* userdata;
 };
 
+struct ls_timer {
+  int interval;
+  unsigned int tick;
+};
+
 struct ls_connection {
   SOCKET socket;
   struct sockaddr_in address;
@@ -53,6 +59,7 @@ struct ls_connection {
   struct ls_recv recv;
   struct ls_connection* next;
   void* userdata;
+  struct ls_timer timer;
 };
 
 struct ls_manager {
