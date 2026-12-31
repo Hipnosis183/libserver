@@ -6,14 +6,32 @@ Delivered as is, I won't accept requests.
 
 ## Libraries
 
-- **libsocket**: Sockets management library.
+- **libdb**: Database management library (LMDB wrapper).
 - **libhttp**: libsocket HTTP extension library.
+- **libini**: INI file parser library (based on rxi/ini).
+- **libschedule**: Scheduled events library.
+- **libsocket**: Sockets management library.
 - **libthread**: Worker thread management library.
 - **libvector**: Dynamic vectors library.
-- **libdb**: Database management library (LMDB wrapper).
-- **libini**: INI file parser library (based on rxi/ini).
 
 ## Changelog
+
+### 2026/12/30
+
+- **libschedule** - 1.0
+  - Initial release
+
+- **libsocket** - 1.3
+  - Added `keep` parameter to connections, prevents freeing the connection memory after `LS_EVENT_CLOSE`
+    - Enabled by setting `connection->keep` to a non-zero value, requires to free the connection manually
+
+- **libthread** - 1.1
+  - Fixed tasks queue resizing when full
+    - Prevents overwriting pending tasks
+
+- **libvector** - 1.1
+  - Fixed elements shifting in `lv_insert`
+    - Prevents out of bounds memory access
 
 ### 2026/04/01
 

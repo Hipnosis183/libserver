@@ -1,5 +1,5 @@
 // libthread: Worker thread management library.
-// Version 1.0 by Renzo Pigliacampo.
+// Version 1.1 by Renzo Pigliacampo.
 
 #ifndef LIBTHREAD_H
 #define LIBTHREAD_H

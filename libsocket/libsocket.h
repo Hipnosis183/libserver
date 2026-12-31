@@ -1,5 +1,5 @@
 // libsocket: Sockets management library.
-// Version 1.2 by Renzo Pigliacampo.
+// Version 1.3 by Renzo Pigliacampo.
 
 #ifndef LIBSOCKET_H
 #define LIBSOCKET_H
@@ -60,6 +60,7 @@ struct ls_connection {
   struct ls_connection* next;
   void* userdata;
   struct ls_timer timer;
+  int keep;
 };
 
 struct ls_manager {

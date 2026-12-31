@@ -1,5 +1,5 @@
 // libvector: Dynamic vectors library.
-// Version 1.0 by Renzo Pigliacampo.
+// Version 1.1 by Renzo Pigliacampo.
 
 #include "libvector.h"
 
@@ -15,7 +15,7 @@ void lv_insert(lv_vector* vector, const void* element, int index) {
   // Allocate memory for new element.
   vector->data = realloc(vector->data, (vector->count + 1) * vector->size);
   // Shift elements until reaching the index.
-  for (int i = index; i < vector->count + 1; --i) {
+  for (int i = vector->count; i > index; --i) {
     vector->data[i] = vector->data[i - 1];
   }
   // Copy new element into vector.

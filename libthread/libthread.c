@@ -1,5 +1,5 @@
 // libthread: Worker thread management library.
-// Version 1.0 by Renzo Pigliacampo.
+// Version 1.1 by Renzo Pigliacampo.
 
 #include "libthread.h"
 
@@ -61,7 +61,7 @@ void lt_insert(struct lt_thread* thread, void(*function) (void*), void* data) {
     int size = thread->queue.size * 2;
     thread->queue.task = (struct lt_task*) realloc(thread->queue.task, sizeof(struct lt_task) * size);
     // Manage queue wrap around.
-    if (thread->queue.end < thread->queue.start) {
+    if (thread->queue.end <= thread->queue.start) {
       memcpy(thread->queue.task + thread->queue.size, thread->queue.task, thread->queue.end * sizeof(struct lt_task));
       thread->queue.end += thread->queue.size;
     }

@@ -1,5 +1,5 @@
 // libvector: Dynamic vectors library.
-// Version 1.0 by Renzo Pigliacampo.
+// Version 1.1 by Renzo Pigliacampo.
 
 #ifndef LIBVECTOR_H
 #define LIBVECTOR_H

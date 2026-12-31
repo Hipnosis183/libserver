@@ -1,5 +1,5 @@
 // libsocket: Sockets management library.
-// Version 1.2 by Renzo Pigliacampo.
+// Version 1.3 by Renzo Pigliacampo.
 
 #include "libsocket.h"
 
@@ -81,6 +81,7 @@ void ls_poll(struct ls_manager* manager, int interval) {
             _connection->recv.size = 0;
             _connection->timer.interval = 0;
             _connection->timer.tick = GetTickCount();
+            _connection->keep = 0;
             _connection->next = manager->connections;
             manager->connections = _connection;
             // Disable Nagle's algorithm.
@@ -122,9 +123,9 @@ void ls_poll(struct ls_manager* manager, int interval) {
           prev->next = next;
         }
         // Free connection memory automatically.
-        // Disable to access the connection data inside 'LS_EVENT_CLOSE'.
-        // Disabling requires to free and nullify manually.
-        free(connection); connection = NULL;
+        // Enable 'keep' to free it manually.
+        if (!connection->keep) { free(connection); }
+        connection = NULL;
       }
     }
     // Process timer if defined.
